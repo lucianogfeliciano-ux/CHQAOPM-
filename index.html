@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="theme-color" content="#f0c040">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="CHQAOPM 26">
+<link rel="manifest" href="./manifest.json">
+<link rel="apple-touch-icon" href="./icon-192.png">
+<title>CHQAOPM 2026</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap');
+:root{--bg:#0d0e12;--card:#13151c;--card2:#1a1d27;--border:#252836;--gold:#f0c040;--gold2:#c89a28;--red:#f04060;--green:#40d090;--blue:#4090f0;--orange:#f08040;--text:#c8cce0;--muted:#505570;--white:#eef0f8;}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;}
+html{scroll-behavior:smooth;}
+body{background:var(--bg);color:var(--text);font-family:'DM Sans',sans-serif;font-size:14px;line-height:1.5;min-height:100vh;max-width:480px;margin:0 auto;}
+.nav{position:sticky;top:0;z-index:100;background:var(--bg);border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;padding:0 16px;height:52px;}
+.nav-title{font-family:'Bebas Neue',sans-serif;font-size:20px;color:var(--gold);letter-spacing:.05em;}
+.nav-date{font-family:'DM Mono',monospace;font-size:10px;color:var(--muted);text-align:right;}
+.nav-date strong{color:var(--text);display:block;font-size:11px;}
+.tabs{display:flex;border-bottom:1px solid var(--border);background:var(--bg);position:sticky;top:52px;z-index:99;}
+.tab{flex:1;padding:10px 4px;text-align:center;font-size:11px;font-weight:500;color:var(--muted);cursor:pointer;border-bottom:2px solid transparent;transition:all .2s;user-select:none;}
+.tab.active{color:var(--gold);border-bottom-color:var(--gold);}
+.page{display:none;padding:16px;}
+.page.active{display:block;}
+.countdown-box{background:linear-gradient(135deg,#1a1500,#0d0e12);border:1px solid var(--gold2);border-radius:12px;padding:20px;text-align:center;margin-bottom:16px;position:relative;overflow:hidden;}
+.countdown-box::before{content:'';position:absolute;top:-40px;right:-40px;width:120px;height:120px;background:radial-gradient(circle,rgba(240,192,64,0.12),transparent 70%);}
+.cd-label{font-size:10px;color:var(--gold2);text-transform:uppercase;letter-spacing:.15em;font-family:'DM Mono',monospace;}
+.cd-days{font-family:'Bebas Neue',sans-serif;font-size:72px;color:var(--gold);line-height:1;margin:4px 0;}
+.cd-sub{font-size:11px;color:var(--muted);}
+.cd-sub strong{color:var(--text);}
+.cd-bar-wrap{margin-top:14px;}
+.cd-bar{height:4px;background:var(--border);border-radius:2px;overflow:hidden;}
+.cd-fill{height:100%;background:linear-gradient(90deg,var(--gold2),var(--gold));border-radius:2px;transition:width 1s ease;}
+.cd-pct{font-family:'DM Mono',monospace;font-size:10px;color:var(--muted);margin-top:4px;text-align:right;}
+.sec{font-family:'DM Mono',monospace;font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:.12em;margin-bottom:8px;margin-top:20px;}
+.sec:first-of-type{margin-top:0;}
+.blocos{display:flex;flex-direction:column;gap:8px;}
+.bloco{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:14px;display:flex;gap:12px;align-items:flex-start;cursor:pointer;transition:border-color .2s,background .2s;position:relative;overflow:hidden;}
+.bloco::before{content:'';position:absolute;left:0;top:0;bottom:0;width:3px;}
+.bloco.b-a::before{background:var(--blue);}
+.bloco.b-b::before{background:var(--gold);}
+.bloco.b-c::before{background:var(--green);}
+.bloco.done{opacity:.5;background:var(--bg);}
+.bloco.done .b-check{background:var(--green);border-color:var(--green);color:#000;}
+.b-icon{font-size:22px;flex-shrink:0;margin-top:1px;}
+.b-content{flex:1;}
+.b-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:3px;}
+.b-name{font-weight:600;font-size:13px;color:var(--white);}
+.b-time{font-family:'DM Mono',monospace;font-size:10px;padding:2px 7px;border-radius:20px;background:rgba(255,255,255,0.06);color:var(--muted);}
+.b-desc{font-size:12px;color:var(--muted);line-height:1.5;}
+.b-topic{font-size:11px;color:var(--gold);margin-top:4px;font-weight:500;}
+.b-check{width:22px;height:22px;border-radius:50%;border:1.5px solid var(--muted);display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:11px;transition:all .2s;}
+.lembrete-banner{background:linear-gradient(135deg,rgba(64,144,240,0.1),rgba(64,144,240,0.05));border:1px solid rgba(64,144,240,0.3);border-radius:8px;padding:12px 14px;margin-bottom:12px;display:flex;gap:10px;align-items:flex-start;}
+.lb-icon{font-size:20px;flex-shrink:0;}
+.lb-title{font-size:12px;font-weight:600;color:var(--blue);margin-bottom:2px;}
+.lb-body{font-size:11px;color:var(--muted);line-height:1.5;}
+.streak-row{display:flex;gap:4px;flex-wrap:wrap;margin-top:6px;}
+.streak-day{width:28px;height:28px;border-radius:4px;border:1px solid var(--border);display:flex;align-items:center;justify-content:center;font-family:'DM Mono',monospace;font-size:9px;color:var(--muted);}
+.streak-day.ok{background:rgba(64,208,144,0.2);border-color:var(--green);color:var(--green);}
+.streak-day.today{border-color:var(--gold);color:var(--gold);}
+.timer-card{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:16px;text-align:center;}
+.timer-display{font-family:'Bebas Neue',sans-serif;font-size:56px;color:var(--white);line-height:1;margin:8px 0;}
+.timer-display.running{color:var(--gold);}
+.timer-display.done{color:var(--green);}
+.timer-label{font-size:11px;color:var(--muted);margin-bottom:12px;}
+.timer-btns{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;}
+.btn{padding:8px 18px;border-radius:6px;border:none;font-family:'DM Sans',sans-serif;font-size:12px;font-weight:600;cursor:pointer;transition:all .15s;}
+.btn-gold{background:var(--gold);color:#000;}
+.btn-ghost{background:var(--card2);color:var(--text);border:1px solid var(--border);}
+.btn-sm{padding:6px 12px;font-size:11px;}
+.timer-presets{display:flex;gap:6px;justify-content:center;margin-top:8px;flex-wrap:wrap;}
+.preset{padding:5px 12px;border-radius:20px;background:var(--card2);border:1px solid var(--border);font-size:11px;cursor:pointer;color:var(--muted);transition:all .15s;font-family:'DM Mono',monospace;}
+.preset.active{border-color:var(--gold);color:var(--gold);}
+.erros-list{display:flex;flex-direction:column;gap:8px;}
+.erro-card{background:var(--card);border:1px solid var(--border);border-left:3px solid var(--red);border-radius:8px;padding:12px 14px;}
+.erro-card.resolvido{border-left-color:var(--green);opacity:.6;}
+.erro-header{display:flex;align-items:flex-start;justify-content:space-between;gap:8px;}
+.erro-disc{font-family:'DM Mono',monospace;font-size:9px;color:var(--red);text-transform:uppercase;letter-spacing:.1em;}
+.erro-card.resolvido .erro-disc{color:var(--green);}
+.erro-desc{font-size:12px;color:var(--text);margin-top:4px;line-height:1.5;}
+.erro-fund{font-size:11px;color:var(--muted);margin-top:4px;font-style:italic;}
+.erro-date{font-family:'DM Mono',monospace;font-size:10px;color:var(--muted);white-space:nowrap;}
+.erro-actions{display:flex;gap:6px;margin-top:8px;}
+.add-form{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:14px;margin-bottom:12px;}
+.add-form h3{font-size:12px;font-weight:600;color:var(--white);margin-bottom:10px;}
+select,textarea,input[type=text]{width:100%;background:var(--card2);border:1px solid var(--border);border-radius:6px;color:var(--text);font-family:'DM Sans',sans-serif;font-size:12px;padding:8px 10px;margin-bottom:8px;outline:none;resize:vertical;transition:border-color .2s;}
+select:focus,textarea:focus,input:focus{border-color:var(--gold);}
+textarea{min-height:60px;}
+.semanas{display:flex;flex-direction:column;gap:6px;}
+.semana{background:var(--card);border:1px solid var(--border);border-radius:8px;overflow:hidden;cursor:pointer;transition:border-color .2s;}
+.semana.current{border-color:var(--gold);}
+.semana-head{display:flex;align-items:center;gap:12px;padding:12px 14px;}
+.s-num{font-family:'Bebas Neue',sans-serif;font-size:28px;color:var(--gold);line-height:1;min-width:36px;}
+.s-info{flex:1;}
+.s-phase{font-size:9px;color:var(--muted);font-family:'DM Mono',monospace;text-transform:uppercase;letter-spacing:.1em;}
+.s-title{font-size:12px;font-weight:600;color:var(--white);margin-top:1px;}
+.s-tags{display:flex;gap:4px;margin-top:4px;flex-wrap:wrap;}
+.s-tag{font-size:9px;padding:1px 6px;border-radius:20px;}
+.tag-novo{background:rgba(240,128,64,0.2);color:var(--orange);}
+.tag-peso{background:rgba(240,64,96,0.2);color:var(--red);}
+.tag-atual{background:rgba(240,192,64,0.2);color:var(--gold);}
+.s-arrow{color:var(--muted);font-size:12px;transition:transform .2s;}
+.semana.open .s-arrow{transform:rotate(90deg);}
+.semana-body{display:none;padding:0 14px 12px;font-size:11px;color:var(--muted);line-height:1.7;border-top:1px solid var(--border);}
+.semana.open .semana-body{display:block;padding-top:10px;}
+.semana-body ul{padding-left:14px;}
+.semana-body li{margin-bottom:3px;}
+.semana-body li strong{color:var(--text);}
+.s-alert{background:rgba(240,192,64,0.08);border-left:2px solid var(--gold);padding:6px 10px;border-radius:0 4px 4px 0;margin-top:8px;color:#e8c070;font-size:10px;}
+.s-alert-new{background:rgba(240,128,64,0.08);border-left-color:var(--orange);color:#e8a070;}
+.stats-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;}
+.stat-card{background:var(--card);border:1px solid var(--border);border-radius:8px;padding:14px;}
+.stat-val{font-family:'Bebas Neue',sans-serif;font-size:36px;line-height:1;}
+.stat-label{font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:.08em;margin-top:2px;font-family:'DM Mono',monospace;}
+.stat-sub{font-size:11px;color:var(--muted);margin-top:4px;}
+.empty{text-align:center;padding:32px 20px;color:var(--muted);}
+.empty-icon{font-size:36px;margin-bottom:8px;}
+.empty p{font-size:12px;line-height:1.6;}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%) translateY(80px);background:var(--green);color:#000;font-weight:600;font-size:12px;padding:10px 20px;border-radius:20px;transition:transform .3s ease;z-index:999;white-space:nowrap;}
+.toast.show{transform:translateX(-50%) translateY(0);}
+.install-banner{background:linear-gradient(135deg,rgba(64,208,144,0.1),rgba(64,208,144,0.05));border:1px solid rgba(64,208,144,0.3);border-radius:8px;padding:12px 14px;margin-bottom:12px;display:none;align-items:center;gap:10px;}
+.install-banner.show{display:flex;}
+footer{padding:20px 16px;text-align:center;font-family:'DM Mono',monospace;font-size:10px;color:var(--muted);border-top:1px solid var(--border);}
+</style>
+</head>
+<body>
+
+<div class="nav">
+  <div class="nav-title">CHQAOPM 2026</div>
+  <div class="nav-date"><span id="nav-date"></span><strong id="nav-time"></strong></div>
+</div>
+<div class="tabs">
+  <div class="tab active" onclick="showTab('hoje',this)">📅 Hoje</div>
+  <div class="tab" onclick="showTab('timer',this)">⏱ Timer</div>
+  <div class="tab" onclick="showTab('plano',this)">📋 Plano</div>
+  <div class="tab" onclick="showTab('erros',this)">❌ Erros</div>
+  <div class="tab" onclick="showTab('stats',this)">📊 Stats</div>
+</div>
+
+<!-- HOJE -->
+<div id="tab-hoje" class="page active">
+  <div class="install-banner" id="install-banner">
+    <div style="font-size:20px">📲</div>
+    <div style="flex:1">
+      <div style="font-size:12px;font-weight:600;color:var(--green)">Instalar como app</div>
+      <div style="font-size:11px;color:var(--muted)">Adicione à tela inicial para usar offline</div>
+    </div>
+    <button class="btn btn-gold btn-sm" id="btn-install" onclick="installApp()">Instalar</button>
+  </div>
+  <div class="countdown-box">
+    <div class="cd-label">dias para a prova</div>
+    <div class="cd-days" id="cd-days">—</div>
+    <div class="cd-sub">23 de agosto de 2026 · <strong>VUNESP / PMESP</strong></div>
+    <div class="cd-bar-wrap">
+      <div class="cd-bar"><div class="cd-fill" id="cd-fill" style="width:0%"></div></div>
+      <div class="cd-pct" id="cd-pct">calculando…</div>
+    </div>
+  </div>
+  <div class="lembrete-banner">
+    <div class="lb-icon">💡</div>
+    <div>
+      <div class="lb-title">Método para horário variável</div>
+      <div class="lb-body">Complete os 3 blocos ao longo do dia — mesmo separados. 15 + 25 + 20 min = 1h perfeita.</div>
+    </div>
+  </div>
+  <div class="sec">Blocos do dia</div>
+  <div class="blocos">
+    <div class="bloco b-a" id="bloco-a" onclick="toggleBloco('a')">
+      <div class="b-icon">📖</div>
+      <div class="b-content">
+        <div class="b-header"><span class="b-name">Bloco A — Leitura</span><span class="b-time">15 min</span></div>
+        <div class="b-desc">Leia 1 artigo de lei ou norma no texto original. Sem resumo.</div>
+        <div class="b-topic" id="bloco-a-topic">Carregando tema…</div>
+      </div>
+      <div class="b-check" id="check-a"></div>
+    </div>
+    <div class="bloco b-b" id="bloco-b" onclick="toggleBloco('b')">
+      <div class="b-icon">✏️</div>
+      <div class="b-content">
+        <div class="b-header"><span class="b-name">Bloco B — Questões</span><span class="b-time">25 min</span></div>
+        <div class="b-desc">5 questões das provas anteriores. Use o timer. Anote os erros.</div>
+        <div class="b-topic" id="bloco-b-topic">Carregando tema…</div>
+      </div>
+      <div class="b-check" id="check-b"></div>
+    </div>
+    <div class="bloco b-c" id="bloco-c" onclick="toggleBloco('c')">
+      <div class="b-icon">🌙</div>
+      <div class="b-content">
+        <div class="b-header"><span class="b-name">Bloco C — Revisão</span><span class="b-time">20 min</span></div>
+        <div class="b-desc">Anote 3 palavras-chave do que estudou. Sem olhar o material.</div>
+        <div class="b-topic">Consolida a memória durante o sono</div>
+      </div>
+      <div class="b-check" id="check-c"></div>
+    </div>
+  </div>
+  <div class="sec">Streak — últimos 14 dias</div>
+  <div class="streak-row" id="streak-row"></div>
+</div>
+
+<!-- TIMER -->
+<div id="tab-timer" class="page">
+  <div class="sec">Cronômetro de estudo</div>
+  <div class="timer-card">
+    <div class="timer-label" id="timer-label">Escolha um bloco e inicie</div>
+    <div class="timer-display" id="timer-display">00:00</div>
+    <div class="timer-btns">
+      <button class="btn btn-gold" id="btn-start" onclick="timerToggle()">▶ Iniciar</button>
+      <button class="btn btn-ghost" onclick="timerReset()">↺ Resetar</button>
+    </div>
+    <div class="timer-presets">
+      <div class="preset" onclick="setPreset(15,'Bloco A — Leitura',this)">15 min</div>
+      <div class="preset" onclick="setPreset(25,'Bloco B — Questões',this)">25 min</div>
+      <div class="preset" onclick="setPreset(20,'Bloco C — Revisão',this)">20 min</div>
+      <div class="preset" onclick="setPreset(60,'Sessão completa',this)">60 min</div>
+    </div>
+  </div>
+  <div class="sec" style="margin-top:20px">Questões respondidas hoje</div>
+  <div class="timer-card" style="text-align:left">
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px">
+      <span style="font-size:12px;color:var(--white);font-weight:600">Contador de questões</span>
+      <span style="font-family:'Bebas Neue';font-size:28px;color:var(--gold)" id="q-count">0</span>
+    </div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap">
+      <button class="btn btn-gold btn-sm" onclick="addQ(1)">+1</button>
+      <button class="btn btn-gold btn-sm" onclick="addQ(5)">+5</button>
+      <button class="btn btn-ghost btn-sm" onclick="resetQ()">Zerar</button>
+    </div>
+    <div style="margin-top:10px;font-size:11px;color:var(--muted)">Meta: 5/dia · <span id="q-meta" style="color:var(--green)">0/5</span></div>
+  </div>
+</div>
+
+<!-- PLANO -->
+<div id="tab-plano" class="page">
+  <div class="sec">Semana atual</div>
+  <div id="semana-atual-box" style="margin-bottom:16px"></div>
+  <div class="sec">Cronograma — 11 semanas</div>
+  <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px" id="semana-selector"></div>
+  <div class="semanas" id="semanas-list"></div>
+</div>
+
+<!-- ERROS -->
+<div id="tab-erros" class="page">
+  <div class="add-form">
+    <h3>➕ Registrar erro</h3>
+    <select id="err-disc">
+      <option value="">Disciplina…</option>
+      <option>Dir Penal Militar</option><option>Proc Penal Militar</option>
+      <option>Normas PMESP</option><option>Dir Constitucional</option>
+      <option>Dir Penal</option><option>Dir Proc Penal</option>
+      <option>Dir Administrativo</option><option>Leg Complementar</option>
+      <option>Português / Literatura</option><option>Matemática / Lógica</option>
+      <option>História</option><option>Atualidades</option>
+    </select>
+    <textarea id="err-desc" placeholder="O que a questão cobrava? Ex: Art. 163 CPM — abandono de posto — consumação"></textarea>
+    <textarea id="err-fund" placeholder="Fundamento / resposta correta" style="min-height:50px"></textarea>
+    <button class="btn btn-gold" style="width:100%" onclick="addErro()">Salvar erro</button>
+  </div>
+  <div class="sec">Caderno de erros</div>
+  <div class="erros-list" id="erros-list"></div>
+</div>
+
+<!-- STATS -->
+<div id="tab-stats" class="page">
+  <div class="sec">Progresso geral</div>
+  <div class="stats-grid">
+    <div class="stat-card"><div class="stat-val" id="st-blocos" style="color:var(--gold)">0</div><div class="stat-label">Blocos completos</div><div class="stat-sub">total acumulado</div></div>
+    <div class="stat-card"><div class="stat-val" id="st-questoes" style="color:var(--blue)">0</div><div class="stat-label">Questões feitas</div><div class="stat-sub">total acumulado</div></div>
+    <div class="stat-card"><div class="stat-val" id="st-streak" style="color:var(--green)">0</div><div class="stat-label">Dias seguidos</div><div class="stat-sub">sequência atual</div></div>
+    <div class="stat-card"><div class="stat-val" id="st-erros" style="color:var(--red)">0</div><div class="stat-label">Erros pendentes</div><div class="stat-sub">para revisar</div></div>
+  </div>
+  <div class="sec" style="margin-top:20px">Meta top 5 colocados</div>
+  <div class="timer-card" style="text-align:left">
+    <div style="font-size:11px;color:var(--muted);margin-bottom:10px">Estimativa de pontuação necessária:</div>
+    <div style="display:flex;flex-direction:column;gap:8px">
+      <div style="display:flex;justify-content:space-between;font-size:12px"><span>Profissionais ≥ 35/40</span><span style="color:var(--gold);font-family:'DM Mono';font-size:11px">52,5 pts</span></div>
+      <div style="height:3px;background:var(--border);border-radius:2px"><div style="height:100%;background:var(--gold);border-radius:2px;width:87%"></div></div>
+      <div style="display:flex;justify-content:space-between;font-size:12px"><span>Gerais ≥ 30/40</span><span style="color:var(--blue);font-family:'DM Mono';font-size:11px">15 pts</span></div>
+      <div style="height:3px;background:var(--border);border-radius:2px"><div style="height:100%;background:var(--blue);border-radius:2px;width:75%"></div></div>
+      <div style="display:flex;justify-content:space-between;font-size:12px"><span>Redação ≥ 16/20</span><span style="color:var(--green);font-family:'DM Mono';font-size:11px">16 pts</span></div>
+      <div style="height:3px;background:var(--border);border-radius:2px"><div style="height:100%;background:var(--green);border-radius:2px;width:80%"></div></div>
+      <div style="margin-top:6px;padding-top:8px;border-top:1px solid var(--border);display:flex;justify-content:space-between;font-weight:600">
+        <span style="color:var(--white)">TOTAL TOP 5</span>
+        <span style="color:var(--gold);font-family:'Bebas Neue';font-size:20px">≥ 83,5 pts</span>
+      </div>
+    </div>
+  </div>
+  <div class="sec" style="margin-top:20px">Novidades 2026 — estudei?</div>
+  <div class="blocos">
+    <div class="bloco b-b" id="nov-lei" onclick="toggleNov('lei')" style="cursor:pointer">
+      <div class="b-icon">📜</div>
+      <div class="b-content"><div class="b-name" style="font-size:12px">Lei 18.442/26</div><div class="b-desc">Efetivo, regime jurídico e promoções PM-SP</div></div>
+      <div class="b-check" id="nov-lei-chk"></div>
+    </div>
+    <div class="bloco b-b" id="nov-cop" onclick="toggleNov('cop')" style="cursor:pointer">
+      <div class="b-icon">📷</div>
+      <div class="b-content"><div class="b-name" style="font-size:12px">Diretriz COP PM3-001/02/25</div><div class="b-desc">Câmeras operacionais portáteis — nova no edital</div></div>
+      <div class="b-check" id="nov-cop-chk"></div>
+    </div>
+  </div>
+</div>
+
+<footer>CHQAOPM/2026 · Dados salvos no dispositivo · Funciona offline</footer>
+<div class="toast" id="toast"></div>
+
+<script>
+const PROVA=new Date('2026-08-23T08:00:00');
+const START=new Date('2026-06-05T00:00:00');
+function save(k,v){try{localStorage.setItem('chq_'+k,JSON.stringify(v));}catch(e){}}
+function load(k,d){try{const v=localStorage.getItem('chq_'+k);return v!==null?JSON.parse(v):d;}catch(e){return d;}}
+function today(){return new Date().toISOString().split('T')[0];}
+
+let state={
+  blocos:load('blocos',{a:false,b:false,c:false}),
+  lastBlocoDate:load('lastBlocoDate',''),
+  qToday:load('qToday',0),qTotal:load('qTotal',0),
+  blocosTotal:load('blocosTotal',0),streak:load('streak',0),
+  lastStudyDate:load('lastStudyDate',''),
+  studiedDays:load('studiedDays',[]),
+  erros:load('erros',[]),
+  novidades:load('novidades',{lei:false,cop:false}),
+  semanaAtual:load('semanaAtual',1)
+};
+
+if(state.lastBlocoDate!==today()){
+  state.blocos={a:false,b:false,c:false};state.qToday=0;state.lastBlocoDate=today();
+  save('blocos',state.blocos);save('qToday',0);save('lastBlocoDate',today());
+}
+
+const SEMANAS=[
+  {num:1,phase:'Fase 1 · Máximo Peso',title:'Dir Penal Militar — Parte Geral + Crimes',tags:['peso'],topicShort:'CPM: crimes militares',body:`<ul><li><strong>Seg/Ter:</strong> CPM Parte Geral: aplicação da lei, teoria do crime, excludentes</li><li><strong>Qua:</strong> Arts 149-182: abandono de posto, deserção, insubordinação</li><li><strong>Qui:</strong> Arts 183-203 + coação vs. obediência hierárquica</li><li><strong>Sex:</strong> Crimes próprios vs impróprios — lógica de classificação</li><li><strong>Sáb:</strong> 15 questões de Penal Militar das provas anteriores</li></ul><div class="s-alert">🎯 Coação irresistível x obediência hierárquica cai todo ano</div>`},
+  {num:2,phase:'Fase 1 · Máximo Peso',title:'Proc Penal Militar + Leis Especiais CPM',tags:['peso'],topicShort:'CPPM: IPM e prisão militar',body:`<ul><li><strong>Seg/Ter:</strong> CPPM arts 7-28: Polícia Judiciária Militar e IPM</li><li><strong>Qua:</strong> Ação penal militar + medidas preventivas + flagrante militar</li><li><strong>Qui:</strong> Leis especiais: 11.343, 8.069, 13.869 no contexto militar</li><li><strong>Sex:</strong> RI-35-PM + Portaria CORREGPM (deserção)</li><li><strong>Sáb:</strong> 15 questões CPPM</li></ul><div class="s-alert">🎯 IPM: apuração sumária, iniciado por portaria, caráter inquisitório</div>`},
+  {num:3,phase:'Fase 1 · Normas PMESP',title:'Normas Internas PMESP — Parte 1',tags:['peso'],topicShort:'NORSOP, AIN, DEJEM, Maria da Penha PM',body:`<ul><li><strong>Seg:</strong> NORSOP: FT, ROCAM, BAEP — matrizes operacionais</li><li><strong>Ter:</strong> AIN: onde NÃO usar — regiões do corpo, vedações</li><li><strong>Qua:</strong> Violência doméstica PM: Visita Solidária 30 dias</li><li><strong>Qui:</strong> DEJEM: requisitos + impedimentos</li><li><strong>Sex:</strong> Perturbação sossego + busca domiciliar</li><li><strong>Sáb:</strong> 15 questões normas internas</li></ul><div class="s-alert">🎯 AIN: não usar costas, peito, pescoço, adolescentes!</div>`},
+  {num:4,phase:'Fase 1 · Normas PMESP',title:'Normas Internas Parte 2 + NOVIDADES 2026',tags:['novo','peso'],topicShort:'Lei 18.442/26 ★ e COP ★',body:`<ul><li><strong>Seg:</strong> Portaria armas (PM4-001/1.2/24): folga vs. serviço, ACAF, SIPL</li><li><strong>Ter:</strong> GESPOL 3ª ed: indicadores, OSDs, metas</li><li><strong>Qua:</strong> <strong>★ COP (PM3-001/02/25)</strong>: quando ligar, vedações, custódia</li><li><strong>Qui:</strong> <strong>★ Lei 18.442/26</strong>: efetivo, regime, promoções — leitura integral!</li><li><strong>Sex:</strong> Mídias sociais PM + PAAPM</li><li><strong>Sáb:</strong> 20 questões normas + simulado novidades</li></ul><div class="s-alert s-alert-new">🆕 COP e Lei 18.442/26 são novidades — sua vantagem sobre concorrentes!</div>`},
+  {num:5,phase:'Fase 2 · Constitucional',title:'Direito Constitucional Federal + Estadual',tags:[],topicShort:'CF e CE-SP: militares e segurança',body:`<ul><li><strong>Seg:</strong> Arts 1-11 CF: princípios + direitos individuais mais cobrados</li><li><strong>Ter:</strong> Arts 37-41: administração, estabilidade, acumulação de cargos</li><li><strong>Qua:</strong> Arts 42, 142, 124-126, 144</li><li><strong>Qui:</strong> CE-SP: arts 79A-82, 138, 139-143</li><li><strong>Sex:</strong> Temas quentes: flagrante x domicílio, Júri, perda posto</li><li><strong>Sáb:</strong> 20 questões constitucional</li></ul>`},
+  {num:6,phase:'Fase 2 · Penal Comum',title:'Dir Penal + Proc Penal + Leg Complementar',tags:[],topicShort:'CP, CPP, RDPM, DH',body:`<ul><li><strong>Seg/Ter:</strong> CP: teoria do crime, excludentes, crimes pessoa/patrimônio</li><li><strong>Qua:</strong> CPP: prisões (flagrante, preventiva, temporária), provas</li><li><strong>Qui:</strong> RDPM: recursos — prazo 5 dias, efeito devolutivo</li><li><strong>Sex:</strong> LC 1150/11 + Dec 55588/10 + DUDH + Pacto São José</li><li><strong>Sáb:</strong> 20 questões mistas</li></ul>`},
+  {num:7,phase:'Fase 2 · Administrativo',title:'Dir Administrativo + Leg PM Federal',tags:[],topicShort:'Dir Adm + Leg PM Federal',body:`<ul><li><strong>Seg/Ter:</strong> Princípios LIMPE + Atos adm: requisitos, atributos</li><li><strong>Qua:</strong> Poderes: hierárquico, disciplinar, regulamentar, polícia</li><li><strong>Qui:</strong> Agentes públicos + licitações + processo administrativo</li><li><strong>Sex:</strong> Dec-Lei 667/69 + Dec 88.777/83 + Lei 14.751/23</li><li><strong>Sáb:</strong> 15 questões Dir Adm</li></ul>`},
+  {num:8,phase:'Fase 3 · Gerais',title:'Português + Literatura + Redação',tags:[],topicShort:'Gramática, obras literárias e dissertação',body:`<ul><li><strong>Seg/Ter:</strong> Gramática: concordância, regência, crase, pontuação</li><li><strong>Qua:</strong> Literatura: Claro Enigma, Vidas Secas, Iracema</li><li><strong>Qui:</strong> Os Lusíadas (Inês de Castro + Velho do Rastelo), A Hora da Estrela</li><li><strong>Sex:</strong> Dissertação: tese + 2 argumentos + conclusão</li><li><strong>Sáb:</strong> 1 redação completa (2h) + 15 questões português</li></ul><div class="s-alert">📚 Claro Enigma caiu em 2023. Os Lusíadas são recorrentes.</div>`},
+  {num:9,phase:'Fase 3 · Gerais',title:'Matemática + Lógica + História + Atualidades',tags:[],topicShort:'Mat, Lógica, História e Atualidades 2025+',body:`<ul><li><strong>Seg/Ter:</strong> %, PA/PG, combinatória — os 3 que mais caem</li><li><strong>Qua:</strong> Lógica: tabela-verdade, De Morgan, contrapositiva</li><li><strong>Qui:</strong> História PM: 1831, Canudos, Revolução 1932, COVID</li><li><strong>Sex:</strong> Atualidades 2025+: segurança pública, PM-SP</li><li><strong>Sáb:</strong> 20 questões mistas Conhecimentos Gerais</li></ul>`},
+  {num:10,phase:'Fase 4 · Simulados',title:'Simulados Temáticos + Revisão Pontos Fracos',tags:[],topicShort:'Simulados por disciplina',body:`<ul><li><strong>Seg:</strong> Simulado Penal Militar + CPPM: 20 questões</li><li><strong>Ter:</strong> Simulado Normas PMESP: 20 questões</li><li><strong>Qua:</strong> Simulado Constitucional + Adm: 20 questões</li><li><strong>Qui:</strong> Revisão dos 3 temas com mais erros (aba Erros)</li><li><strong>Sex:</strong> Simulado Gerais: 40 questões em 2h</li><li><strong>Sáb:</strong> 2ª redação + revisão novidades (COP + Lei 18.442)</li></ul>`},
+  {num:11,phase:'Fase 5 · Revisão Final',title:'Simulado Geral 80 Questões + Revisão Final',tags:[],topicShort:'Simulado completo + revisão final',body:`<ul><li><strong>Seg/Ter:</strong> Flashcards: CF, crimes militares, normas PMESP</li><li><strong>Qua/Qui:</strong> Revisão Lei 18.442/26 + COP + LC 1150 + RDPM</li><li><strong>Sex 21/ago:</strong> Redação final + revisão gramática</li><li><strong>Sáb 22/ago:</strong> SIMULADO 80 questões em 4h. Tarde livre.</li><li><strong>Dom 23/ago:</strong> 🚨 PROVA. 60 min antes. CIF. Caneta azul transparente.</li></ul><div class="s-alert">⚠ Não estude na manhã da prova. Durma bem sábado.</div>`}
+];
+
+// PWA install
+let deferredPrompt=null;
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredPrompt=e;document.getElementById('install-banner').classList.add('show');});
+function installApp(){if(deferredPrompt){deferredPrompt.prompt();deferredPrompt.userChoice.then(()=>{deferredPrompt=null;document.getElementById('install-banner').classList.remove('show');});}}
+window.addEventListener('appinstalled',()=>{document.getElementById('install-banner').classList.remove('show');showToast('App instalado! 🎉');});
+
+// SW
+if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));}
+
+function updateCountdown(){
+  const now=new Date();
+  const diff=Math.ceil((PROVA-now)/86400000);
+  const total=Math.ceil((PROVA-START)/86400000);
+  const elapsed=Math.ceil((now-START)/86400000);
+  const pct=Math.min(100,Math.max(0,Math.round(elapsed/total*100)));
+  document.getElementById('cd-days').textContent=Math.max(0,diff);
+  document.getElementById('cd-fill').style.width=pct+'%';
+  document.getElementById('cd-pct').textContent=pct+'% do período de preparação';
+  const d=now.toLocaleDateString('pt-BR',{weekday:'short',day:'2-digit',month:'short'});
+  const t=now.toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'});
+  document.getElementById('nav-date').textContent=d;
+  document.getElementById('nav-time').textContent=t;
+}
+
+function getSemAtual(){return SEMANAS[Math.min(state.semanaAtual-1,SEMANAS.length-1)];}
+
+function updateBlocoTopics(){const s=getSemAtual();['a','b'].forEach(k=>{document.getElementById('bloco-'+k+'-topic').textContent='→ '+s.topicShort;});}
+
+function renderBlocos(){
+  ['a','b','c'].forEach(k=>{
+    const el=document.getElementById('bloco-'+k);
+    const chk=document.getElementById('check-'+k);
+    if(state.blocos[k]){el.classList.add('done');chk.textContent='✓';chk.style.cssText='background:var(--green);border-color:var(--green);color:#000';}
+    else{el.classList.remove('done');chk.textContent='';chk.style.cssText='';}
+  });
+}
+
+function toggleBloco(k){
+  state.blocos[k]=!state.blocos[k];
+  if(state.blocos[k]){state.blocosTotal++;save('blocosTotal',state.blocosTotal);updateStudyStreak();showToast('Bloco concluído! 💪');}
+  save('blocos',state.blocos);renderBlocos();renderStats();
+}
+
+function updateStudyStreak(){
+  const t=today();
+  if(!state.studiedDays.includes(t)){state.studiedDays.push(t);save('studiedDays',state.studiedDays);}
+  const yest=new Date();yest.setDate(yest.getDate()-1);const ys=yest.toISOString().split('T')[0];
+  if(state.lastStudyDate===ys||state.lastStudyDate===t){if(state.lastStudyDate!==t)state.streak++;}
+  else if(state.lastStudyDate!==t){state.streak=1;}
+  state.lastStudyDate=t;save('streak',state.streak);save('lastStudyDate',t);
+}
+
+function renderStreak(){
+  const row=document.getElementById('streak-row');row.innerHTML='';
+  const t=today();
+  for(let i=13;i>=0;i--){
+    const d=new Date();d.setDate(d.getDate()-i);const ds=d.toISOString().split('T')[0];
+    const div=document.createElement('div');
+    div.className='streak-day'+(state.studiedDays.includes(ds)?' ok':'')+(ds===t?' today':'');
+    div.textContent=d.getDate();row.appendChild(div);
+  }
+}
+
+let timerInt=null,timerSecs=0,timerTarget=0,timerRunning=false;
+function setPreset(min,label,el){document.querySelectorAll('.preset').forEach(p=>p.classList.remove('active'));el.classList.add('active');timerReset();timerTarget=min*60;timerSecs=min*60;document.getElementById('timer-label').textContent=label;document.getElementById('timer-display').textContent=fmt(timerSecs);document.getElementById('timer-display').className='timer-display';}
+function fmt(s){return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');}
+function timerToggle(){
+  if(timerSecs===0&&!timerRunning)return;
+  if(timerRunning){clearInterval(timerInt);timerRunning=false;document.getElementById('btn-start').textContent='▶ Continuar';document.getElementById('timer-display').classList.remove('running');}
+  else{timerRunning=true;document.getElementById('btn-start').textContent='⏸ Pausar';document.getElementById('timer-display').classList.add('running');
+    timerInt=setInterval(()=>{
+      if(timerTarget>0){timerSecs--;if(timerSecs<=0){clearInterval(timerInt);timerRunning=false;document.getElementById('timer-display').textContent='00:00';document.getElementById('timer-display').className='timer-display done';document.getElementById('btn-start').textContent='▶ Iniciar';showToast('⏰ Tempo esgotado!');}else{document.getElementById('timer-display').textContent=fmt(timerSecs);}}
+      else{timerSecs++;document.getElementById('timer-display').textContent=fmt(timerSecs);}
+    },1000);}
+}
+function timerReset(){clearInterval(timerInt);timerRunning=false;timerSecs=timerTarget;document.getElementById('timer-display').textContent=fmt(timerSecs||0);document.getElementById('timer-display').className='timer-display';document.getElementById('btn-start').textContent='▶ Iniciar';}
+
+function addQ(n){state.qToday+=n;state.qTotal+=n;save('qToday',state.qToday);save('qTotal',state.qTotal);document.getElementById('q-count').textContent=state.qToday;document.getElementById('q-meta').textContent=Math.min(state.qToday,5)+'/5';if(state.qToday>=5)document.getElementById('q-meta').style.color='var(--green)';updateStudyStreak();renderStats();showToast('+'+n+' questão'+(n>1?'s':'')+' registrada'+(n>1?'s':'')+'!');}
+function resetQ(){state.qToday=0;save('qToday',0);document.getElementById('q-count').textContent=0;document.getElementById('q-meta').textContent='0/5';}
+
+function renderPlano(){
+  const s=getSemAtual();
+  document.getElementById('semana-atual-box').innerHTML=`<div class="semana open current"><div class="semana-head"><div class="s-num">${s.num}</div><div class="s-info"><div class="s-phase">${s.phase}</div><div class="s-title">${s.title}</div><div class="s-tags">${s.tags.includes('novo')?'<span class="s-tag tag-novo">★ NOVO 2026</span>':''}${s.tags.includes('peso')?'<span class="s-tag tag-peso">PESO MAX</span>':''}<span class="s-tag tag-atual">SEMANA ATUAL</span></div></div></div><div class="semana-body" style="display:block">${s.body}</div></div>`;
+  const sel=document.getElementById('semana-selector');sel.innerHTML='';
+  SEMANAS.forEach((s,i)=>{const b=document.createElement('button');b.className='btn btn-sm '+(i===state.semanaAtual-1?'btn-gold':'btn-ghost');b.textContent='S'+s.num;b.onclick=()=>{state.semanaAtual=s.num;save('semanaAtual',s.num);renderPlano();updateBlocoTopics();};sel.appendChild(b);});
+  const list=document.getElementById('semanas-list');list.innerHTML='';
+  SEMANAS.forEach((s,i)=>{
+    const div=document.createElement('div');div.className='semana'+(i===state.semanaAtual-1?' current':'');
+    div.innerHTML=`<div class="semana-head" onclick="this.parentElement.classList.toggle('open')"><div class="s-num">${s.num}</div><div class="s-info"><div class="s-phase">${s.phase}</div><div class="s-title">${s.title}</div><div class="s-tags">${s.tags.includes('novo')?'<span class="s-tag tag-novo">★ NOVO</span>':''}${s.tags.includes('peso')?'<span class="s-tag tag-peso">PESO MAX</span>':''}${i===state.semanaAtual-1?'<span class="s-tag tag-atual">ATUAL</span>':''}</div></div><div class="s-arrow">›</div></div><div class="semana-body">${s.body}</div>`;
+    list.appendChild(div);
+  });
+}
+
+function addErro(){
+  const disc=document.getElementById('err-disc').value;
+  const desc=document.getElementById('err-desc').value.trim();
+  const fund=document.getElementById('err-fund').value.trim();
+  if(!disc||!desc){showToast('Preencha disciplina e descrição!');return;}
+  state.erros.unshift({id:Date.now(),disc,desc,fund,date:today(),resolvido:false});
+  save('erros',state.erros);
+  document.getElementById('err-disc').value='';document.getElementById('err-desc').value='';document.getElementById('err-fund').value='';
+  renderErros();renderStats();showToast('Erro registrado! 📝');
+}
+function toggleErroResolvido(id){const e=state.erros.find(x=>x.id===id);if(e){e.resolvido=!e.resolvido;save('erros',state.erros);renderErros();renderStats();}}
+function deleteErro(id){state.erros=state.erros.filter(x=>x.id!==id);save('erros',state.erros);renderErros();renderStats();}
+function renderErros(){
+  const list=document.getElementById('erros-list');
+  if(!state.erros.length){list.innerHTML='<div class="empty"><div class="empty-icon">✅</div><p>Nenhum erro registrado ainda.<br>Quando errar uma questão, registre aqui!</p></div>';return;}
+  list.innerHTML=state.erros.map(e=>`<div class="erro-card${e.resolvido?' resolvido':''}"><div class="erro-header"><div><div class="erro-disc">${e.disc}</div><div class="erro-desc">${e.desc}</div>${e.fund?`<div class="erro-fund">→ ${e.fund}</div>`:''}</div><div class="erro-date">${e.date}</div></div><div class="erro-actions"><button class="btn btn-ghost btn-sm" onclick="toggleErroResolvido(${e.id})">${e.resolvido?'↺ Reabrir':'✓ Resolvido'}</button><button class="btn btn-ghost btn-sm" onclick="deleteErro(${e.id})" style="color:var(--red)">✕</button></div></div>`).join('');
+}
+
+function renderStats(){
+  document.getElementById('st-blocos').textContent=state.blocosTotal;
+  document.getElementById('st-questoes').textContent=state.qTotal;
+  document.getElementById('st-streak').textContent=state.streak;
+  document.getElementById('st-erros').textContent=state.erros.filter(e=>!e.resolvido).length;
+}
+
+function toggleNov(k){
+  state.novidades[k]=!state.novidades[k];save('novidades',state.novidades);
+  const el=document.getElementById('nov-'+k);const chk=document.getElementById('nov-'+k+'-chk');
+  if(state.novidades[k]){el.classList.add('done');chk.textContent='✓';chk.style.cssText='background:var(--green);border-color:var(--green);color:#000';showToast('Novidade dominada! 🎯');}
+  else{el.classList.remove('done');chk.textContent='';chk.style.cssText='';}
+}
+function renderNovidades(){['lei','cop'].forEach(k=>{if(state.novidades[k]){document.getElementById('nov-'+k).classList.add('done');const chk=document.getElementById('nov-'+k+'-chk');chk.textContent='✓';chk.style.cssText='background:var(--green);border-color:var(--green);color:#000';}});}
+
+function showTab(id,el){document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));document.getElementById('tab-'+id).classList.add('active');el.classList.add('active');}
+
+function showToast(msg){const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2200);}
+
+// INIT
+updateCountdown();setInterval(updateCountdown,30000);
+updateBlocoTopics();renderBlocos();renderStreak();renderPlano();renderErros();renderStats();renderNovidades();
+document.getElementById('q-count').textContent=state.qToday;
+document.getElementById('q-meta').textContent=Math.min(state.qToday,5)+'/5';
+if(state.qToday>=5)document.getElementById('q-meta').style.color='var(--green)';
+</script>
+</body>
+</html>
